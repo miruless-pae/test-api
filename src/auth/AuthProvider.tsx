@@ -40,8 +40,8 @@ export default function AuthProvider({ children }: Props) {
     setUser(response.user);
   };
 
-  const register = async (email: string, password: string) => {
-    await authService.register({ email, password });
+  const register = async (name: string, email: string, password: string) => {
+    await authService.register({ name, email, password });
   };
 
   const logout = () => {

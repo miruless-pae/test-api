@@ -7,6 +7,7 @@ export default function RegisterPage() {
   const { register } = useAuth();
   const navigate = useNavigate();
 
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -24,7 +25,7 @@ export default function RegisterPage() {
     setLoading(true);
 
     try {
-      await register(email, password);
+      await register(name, email, password);
       navigate('/login', { replace: true });
     } catch {
       setError('Registrasi gagal. Email mungkin sudah digunakan.');
@@ -51,6 +52,19 @@ export default function RegisterPage() {
             {error}
           </p>
         )}
+
+        <div>
+          <label className="mb-2 block text-sm">Nama</label>
+          <input
+            type="text"
+            required
+            maxLength={100}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className="w-full rounded-lg border border-white/10 bg-[#0d0c12] p-3 outline-none focus:border-purple-500"
+            placeholder="Nama lengkap"
+          />
+        </div>
 
         <div>
           <label className="mb-2 block text-sm">Email</label>
