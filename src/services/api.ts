@@ -1,7 +1,12 @@
 import axios from 'axios';
 
+// Fallback ke production API kalau env tidak di-set (misal build Vercel tanpa env var).
+// Local dev override via .env.local: VITE_API_URL=http://localhost:3000/api
+const API_URL =
+  import.meta.env.VITE_API_URL || 'https://vibr-api-capstone.vercel.app/api';
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
+  baseURL: API_URL,
 });
 
 // Otomatis menyertakan JWT
