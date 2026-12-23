@@ -14,7 +14,7 @@ export const schedulesService = {
     },
   ) {
     const response = await api.post<PostSchedule>(
-      `/brands/${brandId}/post-schedules`,
+      `/brands/${brandId}/schedules`,
       data,
     );
     return response.data;
@@ -22,7 +22,7 @@ export const schedulesService = {
 
   async list(brandId: string) {
     const response = await api.get<{ items: PostSchedule[] }>(
-      `/brands/${brandId}/post-schedules`,
+      `/brands/${brandId}/schedules`,
     );
     return response.data.items ?? [];
   },
